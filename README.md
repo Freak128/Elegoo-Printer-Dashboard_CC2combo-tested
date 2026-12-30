@@ -9,6 +9,8 @@ Ein komplettes Home-Assistant-Dashboard für Elegoo-3D-Drucker im 3D-Druck-Look:
 
 Getestet mit einem **Elegoo Centauri Carbon 2 Combo** (mit Canvas-Filamentwechsler) unter Home Assistant 2026.12.
 
+<img width="990" height="1287" alt="Elegoo-Dashboard" src="https://github.com/user-attachments/assets/76e9efc1-3070-4e81-b2ee-ba6d8d8a8a47" />
+
 ## Funktionen
 
 - Druckstatus mit Fortschritt, Schicht, Laufzeit, Restzeit und Endzeit
@@ -24,9 +26,6 @@ Getestet mit einem **Elegoo Centauri Carbon 2 Combo** (mit Canvas-Filamentwechsl
 
 - Integration [Elegoo Printer](https://github.com/danielcherubini/elegoo-homeassistant)
 - Karten aus dem Marketplace: [button-card](https://github.com/custom-cards/button-card) und [card-mod](https://github.com/thomasloven/lovelace-card-mod)
-
-
-<img width="990" height="1287" alt="Elegoo-Dashboard" src="https://github.com/user-attachments/assets/76e9efc1-3070-4e81-b2ee-ba6d8d8a8a47" />
 
 
 
