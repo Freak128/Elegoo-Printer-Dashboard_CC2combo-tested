@@ -1,0 +1,6 @@
+{
+  "name": "Elegoo Printer Dashboard",
+  "filename": "elegoo-printer-dashboard.js",
+  "render_readme": true,
+  "homeassistant": "2025.10.0"
+}
