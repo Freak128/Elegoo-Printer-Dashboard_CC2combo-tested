@@ -9,7 +9,7 @@ Ein komplettes Home-Assistant-Dashboard für Elegoo-3D-Drucker im 3D-Druck-Look:
 
 Getestet mit einem **Elegoo Centauri Carbon 2 Combo** (mit Canvas-Filamentwechsler) unter Home Assistant 2026.12.
 
-![Elegoo-Dashboard](https://raw.githubusercontent.com/Freak128/Elegoo-Printer-Dashboard_CC2combo-tested/main/Elegoo-Dashboard.png)
+![Elegoo-Dashboard](https://raw.githubusercontent.com/Freak128/Elegoo-Printer-Dashboard_CC2combo-tested/main/images/Elegoo-Dashboard.png)
 
 ## Funktionen
 
