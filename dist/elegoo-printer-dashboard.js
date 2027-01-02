@@ -1,11 +1,11 @@
 /*
- * Elegoo Printer Dashboard v1.1.0
+ * Elegoo Printer Dashboard v1.2.0
  * Lovelace dashboard strategy for Elegoo printers (Elegoo Printer integration).
  * UI language: German.
  * Requires: button-card, card-mod.
  * https://github.com/Freak128/Elegoo-Printer-Dashboard_CC2combo-tested
  */
-const P3D_VERSION = "1.1.0";
+const P3D_VERSION = "1.2.0";
 const P3D_CONFIG = {
  "button_card_templates": {
   "p3d_vars": {
@@ -1101,6 +1101,10 @@ class ElegooPrinterDashboardStrategy extends HTMLElement {
     const c = JSON.parse(JSON.stringify(P3D_CONFIG));
     const dev = (hass.devices || {})[ents[0].device_id] || {};
     c.views[0].title = (config && config.title) || dev.model || "3D-Drucker";
+    const extra = config && Array.isArray(config.views) ? config.views : [];
+    for (const v of extra) {
+      if (v && typeof v === "object" && !Array.isArray(v)) c.views.push(JSON.parse(JSON.stringify(v)));
+    }
     return c;
   }
 }

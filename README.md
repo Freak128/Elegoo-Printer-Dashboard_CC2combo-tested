@@ -54,6 +54,26 @@ Getestet mit einem **Elegoo Centauri Carbon 2 Combo** (mit Canvas-Filamentwechsl
 
 6. Speichern.
 
+### Eigene Ansichten hinzufügen
+
+Weitere Ansichten werden unter `views` in der Strategie-Konfiguration angegeben und hinter die Drucker-Ansicht gehängt. Die Drucker-Ansicht bekommt weiterhin Updates über den Marketplace.
+
+```yaml
+strategy:
+  type: custom:elegoo-printer-dashboard
+  views:
+    - title: Meine Ansicht
+      path: meine-ansicht
+      type: sections
+      sections:
+        - type: grid
+          cards:
+            - type: markdown
+              content: Hallo
+```
+
+Zusätzliche Ansichten lassen sich nur hier als YAML bearbeiten, nicht mit dem grafischen Karten-Editor.
+
 ## Einstellungen (optional)
 
 Für die Auswahl von Drucker und Farbschema im Dashboard zwei Helfer anlegen (**Einstellungen > Geräte & Dienste > Helfer**):
@@ -139,6 +159,26 @@ Tested with an **Elegoo Centauri Carbon 2 Combo** (with the Canvas filament chan
    ```
 
 6. Save.
+
+#### Adding your own views
+
+Further views go under `views` in the strategy configuration and are appended after the printer view. The printer view keeps receiving updates from the Marketplace.
+
+```yaml
+strategy:
+  type: custom:elegoo-printer-dashboard
+  views:
+    - title: My view
+      path: my-view
+      type: sections
+      sections:
+        - type: grid
+          cards:
+            - type: markdown
+              content: Hello
+```
+
+Additional views can only be edited here as YAML, not with the visual card editor.
 
 ### Settings (optional)
 
