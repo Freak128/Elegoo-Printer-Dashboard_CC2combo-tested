@@ -1,11 +1,11 @@
 /*
- * Elegoo Printer Dashboard v1.0.0
+ * Elegoo Printer Dashboard v1.1.0
  * Lovelace dashboard strategy for Elegoo printers (Elegoo Printer integration).
  * UI language: German.
  * Requires: button-card, card-mod.
  * https://github.com/Freak128/Elegoo-Printer-Dashboard_CC2combo-tested
  */
-const P3D_VERSION = "1.0.0";
+const P3D_VERSION = "1.1.0";
 const P3D_CONFIG = {
  "button_card_templates": {
   "p3d_vars": {
@@ -1023,6 +1023,40 @@ const P3D_CONFIG = {
            "style": "ha-card { background: #1d2026 !important; border: 1px solid #2e333c !important; border-radius: 14px !important; box-shadow: none !important; --primary-text-color: #e6e3dd; --secondary-text-color: #8a919c; --card-background-color: #1d2026; }"
           }
          }
+        }
+       }
+      },
+      {
+       "type": "custom:button-card",
+       "template": "p3d_btn",
+       "name": "Helfer anlegen",
+       "icon": "mdi:database-plus-outline",
+       "grid_options": {
+        "columns": "full",
+        "rows": 2
+       },
+       "visibility": [
+        {
+         "condition": "or",
+         "conditions": [
+          {
+           "condition": "state",
+           "entity": "input_text.p3d_drucker",
+           "state": "unavailable"
+          },
+          {
+           "condition": "state",
+           "entity": "input_select.p3d_farbschema",
+           "state": "unavailable"
+          }
+         ]
+        }
+       ],
+       "tap_action": {
+        "action": "javascript",
+        "javascript": "[[[ (async()=>{ const H=hass; const done=[]; try { if(!H.states['input_text.p3d_drucker']){ await H.callWS({type:'input_text/create',name:'P3D Drucker',icon:'mdi:printer-3d',min:0,max:100}); done.push('P3D Drucker'); } if(!H.states['input_select.p3d_farbschema']){ await H.callWS({type:'input_select/create',name:'P3D Farbschema',icon:'mdi:palette-swatch-outline',options:['Orange #ff6b1a', 'Blau #3d8bff', 'Grün #2fcf73', 'Türkis #1ec8c8', 'Lila #a46bff', 'Pink #ff4fa3', 'Weiß #ffffff', 'Violett #8a2be2']}); done.push('P3D Farbschema'); } alert(done.length?'Angelegt: '+done.join(', '):'Die Helfer sind bereits vorhanden.'); } catch(e) { alert('Die Helfer konnten nicht angelegt werden: '+((e&&e.message)||e)+'\\n\\nDafür sind Administratorrechte nötig.'); } })(); ]]]",
+        "confirmation": {
+         "text": "Die Helfer \"P3D Drucker\" und \"P3D Farbschema\" in Home Assistant anlegen?"
         }
        }
       }

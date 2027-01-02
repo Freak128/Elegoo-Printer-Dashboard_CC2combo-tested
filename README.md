@@ -78,6 +78,8 @@ Violett #8a2be2
 
 Eigene Farben werden einfach als weitere Option im gleichen Format ergänzt, z. B. `Gelb #ffc21a`.
 
+Einfacher: Fehlen die Helfer, erscheint im Einstellungsbereich der Knopf **Helfer anlegen**. Ein Tippen darauf legt beide Helfer mit allen Farben an. Dafür muss ein Administrator angemeldet sein.
+
 Ohne diese Helfer verwendet das Dashboard den ersten gefundenen Elegoo-Drucker und das Farbschema Orange. Bei mehreren Druckern wechselt ein Tippen auf die Drucker-Karte zum nächsten Drucker.
 
 ## Bekannte Einschränkungen
@@ -161,6 +163,8 @@ Violett #8a2be2
 ```
 
 Add your own colours as further options in the same format, e.g. `Yellow #ffc21a`.
+
+Easier: if the helpers are missing, the settings area shows a **Helfer anlegen** (create helpers) button. Tapping it creates both helpers with all colours. An administrator must be logged in.
 
 Without these helpers the dashboard uses the first Elegoo printer it finds and the orange colour scheme. With several printers, tapping the printer card switches to the next one.
 
