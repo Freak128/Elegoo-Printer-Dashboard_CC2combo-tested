@@ -1,11 +1,11 @@
 /*
- * Elegoo Printer Dashboard v1.2.3
+ * Elegoo Printer Dashboard v1.2.4
  * Lovelace dashboard strategy for Elegoo printers (Elegoo Printer integration).
  * UI language: German.
  * Requires: button-card, card-mod.
  * https://github.com/Freak128/Elegoo-Printer-Dashboard_CC2combo-tested
  */
-const P3D_VERSION = "1.2.3";
+const P3D_VERSION = "1.2.4";
 const P3D_CONFIG = {
  "button_card_templates": {
   "p3d_vars": {
@@ -986,17 +986,11 @@ const P3D_CONFIG = {
         ]
        },
        "custom_fields": {
-        "main": "[[[ const P=variables.P; const A=P.acc; const has=!!states['input_text.p3d_drucker']; const rows=P.ids.map(d=>{const x=hass.devices[d]||{}; const on=d===P.dev; return `<div style='display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;border:1px ${on?'solid':'dashed'} ${on?A:'#3a3f48'};margin-top:6px'><ha-icon icon='mdi:printer-3d' style='--mdc-icon-size:18px;color:${on?A:'#6c737e'}'></ha-icon><div style='flex:1;min-width:0'><div style='font-size:13px;font-weight:700'>${x.name_by_user||x.name||d}</div><div style='font-size:10px;color:#6c737e'>${[x.manufacturer,x.model,x.sw_version?'FW '+x.sw_version:''].filter(v=>v).join(' · ')}</div></div>${on?`<span style='font-size:9px;font-weight:700;letter-spacing:.12em;background:${A};color:#121418;padding:2px 6px;border-radius:4px'>AKTIV</span>`:''}</div>`;}).join(''); const hint=!P.ids.length?'Kein Drucker der Elegoo-Integration gefunden.':(!has?'Helfer input_text.p3d_drucker fehlt, es wird der erste gefundene Drucker verwendet.':(P.ids.length>1?'Tippen wechselt zum nächsten Drucker.':'Nur ein Drucker gefunden.')); return `<div><div style='display:flex;align-items:center;gap:8px;color:#8a919c;font-size:11px;letter-spacing:.12em;text-transform:uppercase'><ha-icon icon='mdi:printer-3d-nozzle' style='--mdc-icon-size:18px;color:${A}'></ha-icon>Drucker</div>${rows}<div style='font-size:10px;color:#6c737e;margin-top:8px'>${hint}</div></div>`; ]]]"
+        "main": "[[[ const P=variables.P; const A=P.acc; const has=!!states['input_text.p3d_drucker']&&!!states['input_select.p3d_farbschema']; const rows=P.ids.map(d=>{const x=hass.devices[d]||{}; const on=d===P.dev; return `<div style='display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:8px;border:1px ${on?'solid':'dashed'} ${on?A:'#3a3f48'};margin-top:6px'><ha-icon icon='mdi:printer-3d' style='--mdc-icon-size:18px;color:${on?A:'#6c737e'}'></ha-icon><div style='flex:1;min-width:0'><div style='font-size:13px;font-weight:700'>${x.name_by_user||x.name||d}</div><div style='font-size:10px;color:#6c737e'>${[x.manufacturer,x.model,x.sw_version?'FW '+x.sw_version:''].filter(v=>v).join(' · ')}</div></div>${on?`<span style='font-size:9px;font-weight:700;letter-spacing:.12em;background:${A};color:#121418;padding:2px 6px;border-radius:4px'>AKTIV</span>`:''}</div>`;}).join(''); const hint=!P.ids.length?'Kein Drucker der Elegoo-Integration gefunden.':(!has?`<div style='margin-top:4px;padding:8px 10px;border-radius:8px;border:1px dashed ${A};color:${A};font-size:11px;font-weight:700'>Helfer fehlen: hier tippen, um sie anzulegen.</div><div style='margin-top:4px'>Bis dahin werden der erste Drucker und Orange verwendet.</div>`:(P.ids.length>1?'Tippen wechselt zum nächsten Drucker.':'Nur ein Drucker gefunden.')); return `<div><div style='display:flex;align-items:center;gap:8px;color:#8a919c;font-size:11px;letter-spacing:.12em;text-transform:uppercase'><ha-icon icon='mdi:printer-3d-nozzle' style='--mdc-icon-size:18px;color:${A}'></ha-icon>Drucker</div>${rows}<div style='font-size:10px;color:#6c737e;margin-top:8px'>${hint}</div></div>`; ]]]"
        },
        "tap_action": {
-        "action": "perform-action",
-        "perform_action": "input_text.set_value",
-        "target": {
-         "entity_id": "input_text.p3d_drucker"
-        },
-        "data": {
-         "value": "[[[ const P=variables.P; const i=P.ids.indexOf(P.dev); const n=P.ids.length?P.ids[(i+1)%P.ids.length]:''; const x=hass.devices[n]||{}; return x.name_by_user||x.name||n; ]]]"
-        }
+        "action": "javascript",
+        "javascript": "[[[ (async()=>{ const H=hass; const P=variables.P; const hasT=!!H.states['input_text.p3d_drucker']; const hasS=!!H.states['input_select.p3d_farbschema']; if(!hasT||!hasS){ if(!confirm('Die Helfer \"P3D Drucker\" und \"P3D Farbschema\" in Home Assistant anlegen?')) return; const done=[]; try { if(!hasT){ await H.callWS({type:'input_text/create',name:'P3D Drucker',icon:'mdi:printer-3d',min:0,max:100}); done.push('P3D Drucker'); } if(!hasS){ await H.callWS({type:'input_select/create',name:'P3D Farbschema',icon:'mdi:palette-swatch-outline',options:['Orange #ff6b1a', 'Blau #3d8bff', 'Grün #2fcf73', 'Türkis #1ec8c8', 'Lila #a46bff', 'Pink #ff4fa3', 'Weiß #ffffff', 'Violett #8a2be2']}); done.push('P3D Farbschema'); } alert('Angelegt: '+done.join(', ')); } catch(e) { alert('Die Helfer konnten nicht angelegt werden: '+((e&&e.message)||e)+'\\n\\nDafür sind Administratorrechte nötig.'); } return; } if(P.ids.length<2) return; const i=P.ids.indexOf(P.dev); const n=P.ids[(i+1)%P.ids.length]; const x=H.devices[n]||{}; await H.callService('input_text','set_value',{entity_id:'input_text.p3d_drucker',value:x.name_by_user||x.name||n}); })(); ]]]"
        }
       },
       {
@@ -1023,46 +1017,6 @@ const P3D_CONFIG = {
            "style": "ha-card { background: #1d2026 !important; border: 1px solid #2e333c !important; border-radius: 14px !important; box-shadow: none !important; --primary-text-color: #e6e3dd; --secondary-text-color: #8a919c; --card-background-color: #1d2026; }"
           }
          }
-        }
-       }
-      },
-      {
-       "type": "custom:button-card",
-       "template": "p3d_btn",
-       "name": "Helfer anlegen",
-       "icon": "mdi:database-plus-outline",
-       "grid_options": {
-        "columns": "full",
-        "rows": 2
-       },
-       "visibility": [
-        {
-         "condition": "or",
-         "conditions": [
-          {
-           "condition": "state",
-           "entity": "input_text.p3d_drucker",
-           "state": [
-            "unknown",
-            "unavailable"
-           ]
-          },
-          {
-           "condition": "state",
-           "entity": "input_select.p3d_farbschema",
-           "state": [
-            "unknown",
-            "unavailable"
-           ]
-          }
-         ]
-        }
-       ],
-       "tap_action": {
-        "action": "javascript",
-        "javascript": "[[[ (async()=>{ const H=hass; const done=[]; try { if(!H.states['input_text.p3d_drucker']){ await H.callWS({type:'input_text/create',name:'P3D Drucker',icon:'mdi:printer-3d',min:0,max:100}); done.push('P3D Drucker'); } if(!H.states['input_select.p3d_farbschema']){ await H.callWS({type:'input_select/create',name:'P3D Farbschema',icon:'mdi:palette-swatch-outline',options:['Orange #ff6b1a', 'Blau #3d8bff', 'Grün #2fcf73', 'Türkis #1ec8c8', 'Lila #a46bff', 'Pink #ff4fa3', 'Weiß #ffffff', 'Violett #8a2be2']}); done.push('P3D Farbschema'); } alert(done.length?'Angelegt: '+done.join(', '):'Die Helfer sind bereits vorhanden.'); } catch(e) { alert('Die Helfer konnten nicht angelegt werden: '+((e&&e.message)||e)+'\\n\\nDafür sind Administratorrechte nötig.'); } })(); ]]]",
-        "confirmation": {
-         "text": "Die Helfer \"P3D Drucker\" und \"P3D Farbschema\" in Home Assistant anlegen?"
         }
        }
       }
