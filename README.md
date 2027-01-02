@@ -62,14 +62,14 @@ Weitere Ansichten werden unter `views` in der Strategie-Konfiguration angegeben 
 strategy:
   type: custom:elegoo-printer-dashboard
   views:
-    - title: Meine Ansicht
-      path: meine-ansicht
+    - title: RFID Generator
+      path: rfid-generator
       type: sections
       sections:
         - type: grid
+          column_span: 4
           cards:
-            - type: markdown
-              content: Hallo
+            - type: custom:elegoo-rfid-card
 ```
 
 Zusätzliche Ansichten lassen sich nur hier als YAML bearbeiten, nicht mit dem grafischen Karten-Editor.
@@ -168,14 +168,14 @@ Further views go under `views` in the strategy configuration and are appended af
 strategy:
   type: custom:elegoo-printer-dashboard
   views:
-    - title: My view
-      path: my-view
+    - title: RFID Generator
+      path: rfid-generator
       type: sections
       sections:
         - type: grid
+          column_span: 4
           cards:
-            - type: markdown
-              content: Hello
+            - type: custom:elegoo-rfid-card
 ```
 
 Additional views can only be edited here as YAML, not with the visual card editor.
